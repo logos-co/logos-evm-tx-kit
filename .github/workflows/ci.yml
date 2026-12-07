@@ -47,7 +47,10 @@ jobs:
           if grep -q "SKIP" /tmp/probes.log; then echo "::error::the probes skipped"; exit 1; fi
           grep -q "RESULT: ALL PASS" /tmp/probes.log
           n=$(grep -c "  PASS  " /tmp/probes.log)
-          echo "assertions: $n"; [ "$n" -ge 43 ]
+          for p in probe_kit probe_review_phone; do
+            grep -q -- "--- $p.qml" /tmp/probes.log || { echo "::error::probe never ran: $p"; exit 1; }
+          done
+          echo "assertions: $n"; [ "$n" -ge 54 ]
 
   vendor:
     name: vendor.sh and check.sh

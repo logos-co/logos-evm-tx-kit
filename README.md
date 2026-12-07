@@ -10,8 +10,8 @@ only presents what its `prepare` reply says and turns the user's choices into a 
 | `FeeTierPicker` | Low / Market / Fast; `tier` is fee_module's `slow`, `normal` or `fast`. |
 | `TxFeeSummary` | Network fee (a ceiling, "at most"), gas limit, max and priority fee in gwei, nonce, fee basis. |
 | `TxAdvancedFields` | Max fee, priority fee and gas limit in wei per gas, and a nonce; `overrides` is what the request carries. |
-| `TxReviewDialog` | The last screen before the signer: the app's rows, then the fee, nonce, any replacement and each transaction. |
-| `DetailRow` | A label and a right-aligned value. |
+| `TxReviewDialog` | The last screen before the signer: the app's rows, then the fee, nonce, any replacement and each transaction. A bottom sheet on a phone, its body scrolling; while `busy`, nothing but the app's call ends it. |
+| `DetailRow` | A label and a right-aligned value, which wraps in a narrow row. |
 
 Every component takes `quote`, the `prepare` reply as tx_sender returns it (the wallet
 backend's `prepare_send` and the Uniswap backend's `quote` under `fee` both pass it on).
